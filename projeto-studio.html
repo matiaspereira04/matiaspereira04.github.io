@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matias Pereira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Carrega o tema e o idioma guardados antes da página aparecer
+    (function() {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      const savedLang = localStorage.getItem('portfolio-lang');
+      if (savedLang === 'pt' || savedLang === 'fr' || savedLang === 'en') {
+        document.documentElement.lang = savedLang;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-project">
+  <!-- BARRA DE NAVEGAÇÃO SUPERIOR -->
+  <header class="site-header">
+    <nav class="header-left" aria-label="Navigation principale">
+      <a href="index.html" class="nav-pill is-active" data-i18n="nav_projects">PROJECTS</a>
+      <a href="infos.html" class="nav-pill" data-i18n="nav_stage">STAGE &middot; F&Eacute;V 27</a>
+    </nav>
+
+    <a href="index.html" class="header-brand">MATIAS PEREIRA</a>
+
+    <div class="header-right">
+      <div class="lang-group" role="group" aria-label="Idioma / Langue / Language">
+        <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn is-active" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="art-theme-switch" type="button" aria-label="Changer la polarité visuelle" title="Basculer entre mode clair et mode sombre">
+        <span class="switch-track">
+          <span class="switch-polarity switch-polarity--light" aria-hidden="true"></span>
+          <span class="switch-polarity switch-polarity--dark" aria-hidden="true"></span>
+          <span class="switch-orb" aria-hidden="true">
+            <span class="switch-orb-half"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-split">
+    <!-- ===================================================================
+         COLUNA ESQUERDA: GALERIA MODULAR DO PROJETO (OCUPA O RETÂNGULO TODO)
+         ===================================================================
+         COMO ADICIONAR MAIS IMAGENS A ESTE PROJETO (COPIAR E COLAR):
+         1. Guarda a nova imagem (.png, .jpg, .webp, .svg) em "assets/images/".
+         2. Copia as 3 linhas abaixo e cola-as logo a seguir ao último
+            <div class="project-slide">...</div> dentro de #project-media-stage:
+
+            <div class="project-slide">
+              <img src="assets/images/NOME-DA-IMAGEM-2.png" alt="STUDIO DE JEUX — 02" />
+            </div>
+
+         3. NOTA: Só o PRIMEIRO slide tem class="project-slide is-active".
+            Os seguintes devem ter apenas class="project-slide".
+            Com 2 ou mais imagens, os botões ← 01 / 02 → aparecem sozinhos!
+         =================================================================== -->
+    <section class="project-visual-pane" aria-label="Visuel du projet">
+      <div id="project-media-stage" class="project-media-stage" role="button" tabindex="0" aria-label="Agrandir l'image">
+        <div class="project-slide is-active">
+          <img src="assets/images/EstagioKendir/capa-estagiokendir.png" alt="STUDIO DE JEUX" />
+        </div>
+      </div>
+
+      <!-- Setas da galeria (aparecem automaticamente quando adicionares 2+ imagens) -->
+      <div id="project-gallery-nav" class="project-gallery-nav" hidden>
+        <button id="gallery-prev" type="button" class="gallery-nav-btn" aria-label="Image précédente">&larr;</button>
+        <span id="gallery-counter" class="gallery-counter">01 / 01</span>
+        <button id="gallery-next" type="button" class="gallery-nav-btn" aria-label="Image suivante">&rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COLUNA DIREITA: TÍTULO, DESCRIÇÃO E RETROSPETIVA TÉCNICA
+         =================================================================== -->
+    <section class="project-content-pane">
+      <div class="project-content-scroll">
+        <!-- TÍTULO DO PROJETO -->
+        <h1 class="project-title" data-i18n="studio_title">STUDIO DE JEUX</h1>
+
+        <!-- DESCRIÇÃO DO PROJETO:
+             Podes editar, apagar ou duplicar qualquer bloco <p>...</p> abaixo -->
+        <div class="project-description">
+          <p data-i18n="studio_p1">Immersion d'environ cinq mois au sein d’un studio de développement de jeux vidéo éducatifs sur une production commerciale soumise à un accord de confidentialité. J’y ai intégré le pipeline quotidien d’une équipe pluridisciplinaire réunissant programmeurs gameplay, artistes 3D et game designers.</p>
+          <p data-i18n="studio_p2">Mes missions couvraient l’implémentation et création d'exercices éducatifs interactifs, le débogage de scènes de jeu ainsi que l’itération rapide sur les retours de playtests internes afin de garantir une prise en main fluide et cohérente.</p>
+          <p data-i18n="studio_p3">Cette expérience en conditions réelles m’a appris à structurer un code propre et maintenable sous contraintes de livraison, à travailler en équipe avec des deadlines, à dialoguer efficacement entre pôles artistiques et techniques et augmenter drastiquement mes capacités en programmation.</p>
+        </div>
+      </div>
+
+      <!-- NAVEGAÇÃO ENTRE PROJETOS:
+           Se criares um novo ficheiro "projeto-novoprojeto.html", atualiza os links href abaixo -->
+      <nav class="project-bottom-nav" aria-label="Navigation entre projets">
+        <a href="projeto-narrative.html" class="pill-btn" data-i18n="nav_prev">&larr; PR&Eacute;C&Eacute;DENT</a>
+        <a href="index.html" class="pill-btn" data-i18n="nav_all">TOUS LES PROJETS</a>
+        <a href="projeto-spectraland.html" class="pill-btn" data-i18n="nav_next">SUIVANT &rarr;</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- MODAL LIGHTBOX FULLSCREEN (abre ao clicar na imagem do projeto) -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Fermer l'aperçu">&times;</button>
+    <button id="lightbox-prev" class="lightbox-arrow lightbox-prev" type="button" aria-label="Image précédente" hidden>&larr;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    <button id="lightbox-next" class="lightbox-arrow lightbox-next" type="button" aria-label="Image suivante" hidden>&rarr;</button>
+    <div id="lightbox-counter" class="lightbox-counter" hidden>01 / 01</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

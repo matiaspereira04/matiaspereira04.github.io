@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matias Pereira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Carrega o tema e o idioma guardados antes da página aparecer
+    (function() {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      const savedLang = localStorage.getItem('portfolio-lang');
+      if (savedLang === 'pt' || savedLang === 'fr' || savedLang === 'en') {
+        document.documentElement.lang = savedLang;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-stage">
+  <!-- BARRA DE NAVEGAÇÃO SUPERIOR -->
+  <header class="site-header">
+    <nav class="header-left" aria-label="Navigation principale">
+      <a href="index.html" class="nav-pill" data-i18n="nav_projects">PROJECTS</a>
+      <a href="infos.html" class="nav-pill is-active" data-i18n="nav_stage">STAGE &middot; F&Eacute;V 27</a>
+    </nav>
+
+    <a href="index.html" class="header-brand">MATIAS PEREIRA</a>
+
+    <div class="header-right">
+      <div class="lang-group" role="group" aria-label="Idioma / Langue / Language">
+        <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn is-active" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="art-theme-switch" type="button" aria-label="Changer la polarité visuelle" title="Basculer entre mode clair et mode sombre">
+        <span class="switch-track">
+          <span class="switch-polarity switch-polarity--light" aria-hidden="true"></span>
+          <span class="switch-polarity switch-polarity--dark" aria-hidden="true"></span>
+          <span class="switch-orb" aria-hidden="true">
+            <span class="switch-orb-half"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-split">
+    <!-- ===================================================================
+         COLUNA ESQUERDA: CARTAZ DE DISPONIBILIDADE DE ESTÁGIO
+         - Podes editar a data ("FÉVRIER 2027"), duração ("64 JOURS") ou áreas
+         =================================================================== -->
+    <section class="stage-poster-pane" aria-label="Disponibilité de stage">
+      <div class="poster-top-block">
+        <h1 class="poster-display" data-i18n-html="stage_poster_title">
+          <span>STAGE</span>
+          <span>F&Eacute;VRIER</span>
+          <span>2027</span>
+        </h1>
+      </div>
+
+      <div class="poster-bottom-block">
+        <div class="poster-rule"></div>
+        <div class="poster-duration" data-i18n="stage_duration">64 JOURS UTILS</div>
+        <p class="poster-disciplines" data-i18n="stage_disciplines">GAMEPLAY PROGRAMER &middot; LEVEL DESIGN &middot; WEB INTERACTIF &middot; ETC</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COLUNA DIREITA: APRESENTAÇÃO, OBJETIVO, EXPERIÊNCIA E CONTACTOS
+         =================================================================== -->
+    <section class="stage-info-pane">
+      <div class="stage-sections">
+        <!-- SECÇÃO 1: À PROPOS (edita ou duplica as tags <p>...</p> para mais texto) -->
+        <article class="stage-block">
+          <h2 class="stage-kicker" data-i18n="stage_about_kicker">&Agrave; PROPOS</h2>
+          <p data-i18n="stage_about_p1">
+            &Eacute;tudiant de 21 ans en licence de Multim&eacute;dia &agrave; fMAD (Porto), je me sp&eacute;cialise dans la programmation de gameplay et de syst&egrave;mes sous Unity/C#, le level design ainsi que le d&eacute;veloppement web interactif. Mon parcours croise direction artistique, architecture logicielle et prototypage rapide pour relier intention cr&eacute;ative et ex&eacute;cution technique.
+          </p>
+          <p data-i18n="stage_about_p2">
+            Trilingue en fran&ccedil;ais, portugais et anglais, j&rsquo;accorde une attention particuli&egrave;re &agrave; la lisibilit&eacute; des m&eacute;caniques, &agrave; la pr&eacute;cision des contr&ocirc;les et &agrave; la coh&eacute;rence visuelle de chaque exp&eacute;rience.
+          </p>
+        </article>
+
+        <!-- SECÇÃO 2: OBJECTIF -->
+        <article class="stage-block">
+          <h2 class="stage-kicker" data-i18n="stage_goal_kicker">OBJECTIF</h2>
+          <p data-i18n="stage_goal_p1">
+            Je recherche un stage curriculaire de 64 jours ouvr&eacute;s &agrave; partir de f&eacute;vrier 2027, en France ou au Portugal, au sein d&rsquo;un studio de jeux vid&eacute;o ou d&rsquo;une &eacute;quipe de cr&eacute;ation d&rsquo;exp&eacute;riences interactives.
+          </p>
+        </article>
+
+        <!-- SECÇÃO 3: EXPÉRIENCE -->
+        <article class="stage-block">
+          <h2 class="stage-kicker" data-i18n="stage_exp_kicker">EXP&Eacute;RIENCE</h2>
+          <p data-i18n="stage_exp_p1">
+            Exp&eacute;rience pr&eacute;alable d&rsquo;environ 5 mois en stage au sein d&rsquo;un studio de jeux vid&eacute;o, compl&eacute;t&eacute;e par la r&eacute;alisation de jeux 3D d&rsquo;exploration, d&rsquo;architectures narratives modulaires et d&rsquo;interfaces web sur mesure.
+          </p>
+        </article>
+      </div>
+
+      <!-- ===================================================================
+           BOTÕES DE AÇÃO EM BAIXO:
+           1. CV (PDF): substitui o ficheiro "assets/cv.pdf" pelo teu currículo real
+           2. COPIER L'EMAIL: muda o endereço em data-email="teu.email@exemplo.com"
+           3. GITHUB: muda o link href se necessário
+           =================================================================== -->
+      <div class="stage-actions-bar">
+        <a href="assets/cv.pdf" target="_blank" rel="noopener" class="stage-cta stage-cta--primary" data-i18n="stage_cv_btn">
+          CV (PDF) &nearr;
+        </a>
+        <button id="copy-email-btn" type="button" class="stage-cta stage-cta--accent" data-email="matiastavernier@gmail.com" data-i18n="stage_copy_btn">
+          COPIER L&rsquo;EMAIL
+        </button>
+        <a href="https://github.com/matiaspereira04" target="_blank" rel="noopener" class="stage-cta stage-cta--outline">
+          GITHUB &nearr;
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
