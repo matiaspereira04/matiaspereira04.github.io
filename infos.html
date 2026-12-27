@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    // Carrega o tema e o idioma guardados antes da página aparecer
+<script>
+    // Carrega o tema e o idioma guardados antes da página aparecer (sem flash do texto original)
     (function() {
       const saved = localStorage.getItem('portfolio-theme');
       if (saved === 'dark' || saved === 'light') {
@@ -18,6 +18,7 @@
       if (savedLang === 'pt' || savedLang === 'fr' || savedLang === 'en') {
         document.documentElement.lang = savedLang;
       }
+      document.documentElement.setAttribute('data-i18n-ready', 'false');
     })();
   </script>
   <link rel="stylesheet" href="style.css" />
@@ -104,26 +105,20 @@
         </article>
       </div>
 
-      <!-- ===================================================================
-           BOTÕES DE AÇÃO EM BAIXO:
-           1. CV (PDF): substitui o ficheiro "assets/cv.pdf" pelo teu currículo real
-           2. COPIER L'EMAIL: muda o endereço em data-email="teu.email@exemplo.com"
-           3. GITHUB: muda o link href se necessário
-           =================================================================== -->
+
       <div class="stage-actions-bar">
-        <a href="assets/cv.pdf" target="_blank" rel="noopener" class="stage-cta stage-cta--primary" data-i18n="stage_cv_btn">
-          CV (PDF) &nearr;
+        <a id="cv-link" href="assets/cv-fr.pdf" target="_blank" rel="noopener" class="stage-cta stage-cta--primary" data-i18n="stage_cv_btn">
+           CV (PDF) &nearr;
+        </a>
+        <a href="https://www.linkedin.com/in/matias-pereira-05691b311/" target="_blank" rel="noopener" class="stage-cta stage-cta--outline">
+          LINKEDIN &nearr;
         </a>
         <button id="copy-email-btn" type="button" class="stage-cta stage-cta--accent" data-email="matiastavernier@gmail.com" data-i18n="stage_copy_btn">
           COPIER L&rsquo;EMAIL
         </button>
-        <a href="https://github.com/matiaspereira04" target="_blank" rel="noopener" class="stage-cta stage-cta--outline">
-          GITHUB &nearr;
-        </a>
       </div>
     </section>
   </main>
-
   <script src="app.js"></script>
 </body>
 </html>

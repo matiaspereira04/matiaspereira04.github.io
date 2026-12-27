@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    // Carrega o tema e o idioma guardados antes da página aparecer
+<script>
+    // Carrega o tema e o idioma guardados antes da página aparecer (sem flash do texto original)
     (function() {
       const saved = localStorage.getItem('portfolio-theme');
       if (saved === 'dark' || saved === 'light') {
@@ -18,6 +18,7 @@
       if (savedLang === 'pt' || savedLang === 'fr' || savedLang === 'en') {
         document.documentElement.lang = savedLang;
       }
+      document.documentElement.setAttribute('data-i18n-ready', 'false');
     })();
   </script>
   <link rel="stylesheet" href="style.css" />
@@ -51,21 +52,29 @@
   </header>
 
   <main class="project-split">
-    <!-- ===================================================================
-         COLUNA ESQUERDA: GALERIA MODULAR DO PROJETO (OCUPA O RETÂNGULO TODO)
+<!-- ===================================================================
+         COLUNA ESQUERDA: GALERIA MODULAR DO PROJETO (IMAGENS + VÍDEOS)
          ===================================================================
          COMO ADICIONAR MAIS IMAGENS A ESTE PROJETO (COPIAR E COLAR):
          1. Guarda a nova imagem (.png, .jpg, .webp, .svg) em "assets/images/".
-         2. Copia as 3 linhas abaixo e cola-as logo a seguir ao último
-            <div class="project-slide">...</div> dentro de #project-media-stage:
+         2. Copia as 3 linhas abaixo e cola-as dentro de #project-media-stage:
 
             <div class="project-slide">
-              <img src="assets/images/NOME-DA-IMAGEM-2.png" alt="SPECTRALAND — 02" />
+              <img src="assets/images/NOME-DA-IMAGEM-2.png" alt="NOME DO PROJETO — 02" />
             </div>
 
-         3. NOTA: Só o PRIMEIRO slide tem class="project-slide is-active".
-            Os seguintes devem ter apenas class="project-slide".
-            Com 2 ou mais imagens, os botões ← 01 / 02 → aparecem sozinhos!
+         COMO ADICIONAR UM OU MAIS VÍDEOS DO GOOGLE DRIVE (COPIAR E COLAR):
+         1. No Google Drive: botão direito no vídeo > "Partilhar" >
+            muda o acesso geral para "Qualquer pessoa com o link" (Leitor)
+            e clica em "Copiar link".
+         2. Cola a linha abaixo onde quiseres na ordem dos slides dentro de
+            #project-media-stage (podes colar o link completo do Drive ou só o ID):
+
+            <div class="project-slide project-slide--video" data-video-drive="https://drive.google.com/file/d/COLAR_LINK_AQUI/view?usp=sharing" data-video-title="Gameplay do projeto"></div>
+
+         3. NOTA: Só o PRIMEIRO slide tem "is-active" na class.
+            Com 2 ou mais slides (imagens e/ou vídeos), os botões ← 01 / 02 →
+            aparecem automaticamente!
          =================================================================== -->
     <section class="project-visual-pane" aria-label="Visuel du projet">
       <div id="project-media-stage" class="project-media-stage" role="button" tabindex="0" aria-label="Agrandir l'image">
@@ -93,6 +102,7 @@
         <div class="project-slide">
             <img src="assets/images/Spectraland/jogo7-spectraland.png" alt="SPECTRALAND — 08" />
         </div>
+        <div class="project-slide project-slide--video" data-video-drive="https://drive.google.com/file/d/1GnZ2aj2brL-72aw8YcyZScq7amOE9p6C/view?usp=sharing" data-video-title="Gameplay do jogo"></div>
         <div class="project-slide">
             <img src="assets/images/Spectraland/merch1-spectraland.png" alt="SPECTRALAND — 09" />
         </div>

@@ -908,3 +908,54 @@ button {
     padding: 28px 20px;
   }
 }
+
+/* ==========================================================================
+   ANTI-FLASH DE IDIOMA AO RECARREGAR A PÁGINA
+   - Oculta os textos traduzíveis durante os milissegundos antes de app.js
+     aplicar o idioma guardado (PT / FR / EN), sem deslocar o layout.
+   ========================================================================== */
+html[data-i18n-ready="false"] [data-i18n],
+html[data-i18n-ready="false"] [data-i18n-html],
+html[data-i18n-ready="false"] .lang-btn {
+  visibility: hidden;
+  transition: none;
+}
+
+/* ==========================================================================
+   SLIDES DE VÍDEO (GOOGLE DRIVE) NA GALERIA DE PROJETOS E NO LIGHTBOX
+   ========================================================================== */
+.project-media-stage.is-video-active {
+  cursor: default;
+}
+
+.project-slide--video {
+  background-color: #000000;
+  padding-bottom: 76px; /* Mantém a barra ← 01 / 02 → livre sem tapar os controlos do vídeo */
+}
+
+.project-slide--video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background-color: #000000;
+}
+
+.lightbox-img[hidden],
+.lightbox-video[hidden] {
+  display: none;
+}
+
+.lightbox-video {
+  width: min(88vw, 1120px);
+  height: min(80vh, 630px);
+  background-color: #000000;
+  cursor: default;
+}
+
+.lightbox-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
